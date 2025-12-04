@@ -27,7 +27,7 @@
                     │   (Workflow만 실행)      │
                     │      (port 8080)        │
                     │                         │
-                    │  ORCHESTRATOR_TASK_QUEUE │
+                    │  ORCHESTRATOR_TASK_QUEUE│
                     └─────────────────────────┘
 ```
 
@@ -72,20 +72,6 @@ private final InventoryActivities inventoryActivities =
         createActivityOptions("INVENTORY_TASK_QUEUE")); // → Inventory Service
 ```
 
-### 서비스 간 의존성 없음!
-
-```groovy
-// saga-orchestrator/build.gradle
-
-dependencies {
-    implementation project(':saga-common')  // 인터페이스만!
-    
-    // ❌ 각 서비스 모듈에 의존하지 않음
-    // implementation project(':order-service')
-    // implementation project(':payment-service')
-    // implementation project(':inventory-service')
-}
-```
 
 ## 🚀 실행 방법
 
