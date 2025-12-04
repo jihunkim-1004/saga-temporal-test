@@ -1,0 +1,73 @@
+version: "3.8"
+
+# MSA 기반 Saga 패턴 예제 - Docker Compose
+# 실행: docker-compose up -d
+
+services:
+  # ============================================
+  # Temporal Server (필수)
+  # ============================================
+  
+  postgresql:
+    image: postgres:15
+    container_name: temporal-postgresql
+    environment:
+      POSTGRES_PASSWORD: temporal
+      POSTGRES_USER: temporal
+    ports:
+      - "5432:5432"
+    volumes:
+      - temporal-postgres-data:/var/lib/postgresql/data
+    networks:
+      - saga-network
+
+  temporal:
+    image: temporalio/auto-setup:1.22.4
+    container_name: temporal
+    depends_on:
+      - postgresql
+    environment:
+      - DB=postgresql
+      - DB_PORT=5432
+      - POSTGRES_USER=temporal
+      - POSTGRES_PWD=temporal
+      - POSTGRES_SEEDS=postgresql
+    ports:
+      - "7233:7233"
+    networks:
+      - saga-network
+
+  temporal-ui:
+    image: temporalio/ui:2.21.4
+    container_name: temporal-ui
+    depends_on:
+      - temporal
+    environment:
+      - TEMPORAL_ADDRESS=temporal:7233
+    ports:
+      - "8088:8080"
+    networks:
+      - saga-network
+
+  # ============================================
+  # 마이크로서비스들 (각각 독립 실행)
+  # ============================================
+
+  # Order Service (포트 8081)
+  # ./gradlew :order-service:bootRun
+  
+  # Payment Service (포트 8082)
+  # ./gradlew :payment-service:bootRun
+  
+  # Inventory Service (포트 8083)
+  # ./gradlew :inventory-service:bootRun
+  
+  # Saga Orchestrator (포트 8080)
+  # ./gradlew :saga-orchestrator:bootRun
+
+networks:
+  saga-network:
+    driver: bridge
+
+volumes:
+  temporal-postgres-data:

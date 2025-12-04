@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: saga-orchestrator
+  main:
+    banner-mode: off
+
+server:
+  port: 8080
+
+# Temporal 설정
+temporal:
+  server:
+    host: localhost
+    port: 7233
+
+# Swagger 설정
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+
+logging:
+  level:
+    com.example.saga: INFO
+    io.temporal: WARN
+  pattern:
+    console: "%d{HH:mm:ss.SSS} %msg%n"
+

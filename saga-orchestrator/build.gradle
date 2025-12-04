@@ -1,0 +1,15 @@
+dependencies {
+    // 공통 모듈만 의존 (Activity 인터페이스, DTO)
+    implementation project(':saga-common')
+    
+    // 각 서비스 모듈은 독립 실행되므로 의존하지 않음!
+    // implementation project(':order-service')    ❌ 제거
+    // implementation project(':payment-service')  ❌ 제거
+    // implementation project(':inventory-service') ❌ 제거
+
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    
+    // Swagger (SpringDoc OpenAPI)
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.3.0'
+}
+

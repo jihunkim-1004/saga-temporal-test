@@ -1,0 +1,8 @@
+rootProject.name = 'saga-test'
+
+include 'saga-common'
+include 'order-service'
+include 'payment-service'
+include 'inventory-service'
+include 'saga-orchestrator'
+

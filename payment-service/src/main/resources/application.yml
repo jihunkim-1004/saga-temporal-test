@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: payment-service
+  main:
+    banner-mode: off
+
+server:
+  port: 8082
+
+temporal:
+  server:
+    address: localhost:7233
+
+logging:
+  level:
+    com.example.saga: INFO
+    io.temporal: WARN
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [${spring.application.name}] %msg%n"
+
